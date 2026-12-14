@@ -1,0 +1,6 @@
+{
+  "name": "PilahCeria",
+  "description": "A fun, educational waste-sorting website inspired by BijakSampah featuring an interactive 2D point-and-click eco story game with mini sprites, unlockable badges, and environmental volunteering opportunities in Indonesia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

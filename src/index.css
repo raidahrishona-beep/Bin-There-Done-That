@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Pixelify Sans", ui-monospace, monospace;
+  --font-sans: "DotGothic16", "Pixelify Sans", ui-monospace, monospace;
+  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+  --font-mono: "DotGothic16", ui-monospace, monospace;
+
+  --color-canvas: #EEF7E9;
+  --color-surface-sage: #E2F1DB;
+  --color-surface-butter: #FEF8CF;
+  --color-border-sage: #B7D4AC;
+  --color-border-butter: #E7D27D;
+  --color-ink: #1E3124;
+  --color-ink-muted: #3A5241;
+  --color-accent-green: #3A7D54;
+  --color-accent-green-hover: #2E6744;
+  --color-accent-yellow: #F3D158;
+  --color-accent-yellow-hover: #E8C13E;
+  --color-caution: #B45309;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 3px solid #3A7D54;
+    outline-offset: 2px;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Rich lush meadow & pixel-grid eco backgrounds (less minimalist!) */
+.bg-meadow-pattern {
+  background-color: #EDF7E7;
+  background-image:
+    linear-gradient(rgba(58, 125, 84, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58, 125, 84, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(243, 209, 88, 0.34) 2px, transparent 2px);
+  background-size: 24px 24px, 24px 24px, 48px 48px;
+  background-position: 0 0, 0 0, 12px 12px;
+}
+
+.bg-sunlit-meadow {
+  background-color: #EBF6E5;
+  background-image:
+    radial-gradient(circle at 86% 12%, rgba(244, 211, 94, 0.42) 0%, rgba(244, 211, 94, 0) 42%),
+    radial-gradient(circle at 10% 85%, rgba(122, 196, 142, 0.25) 0%, rgba(122, 196, 142, 0) 45%),
+    linear-gradient(180deg, #FEFBE0 0%, #F4FAF0 46%, #E3F2DC 100%);
+}
+
+.bg-sage-wash {
+  background-color: #E3F2DC;
+  background-image:
+    radial-gradient(rgba(58, 125, 84, 0.09) 2px, transparent 2px),
+    linear-gradient(180deg, #E2F1DB 0%, #EFF8EA 100%);
+  background-size: 20px 20px, 100% 100%;
+}
+
+.bg-butter-wash {
+  background-color: #FEF8D2;
+  background-image:
+    radial-gradient(rgba(212, 164, 55, 0.14) 2px, transparent 2px);
+  background-size: 20px 20px;
+}
+
+/* Tactile cozy 32-bit pixel-framed cards & controls */
+.eco-card {
+  background-color: #FAFDF8;
+  border: 2.5px solid #1E3124;
+  box-shadow: 5px 5px 0px #BDD7B3;
+}
+
+.eco-card-yellow {
+  background-color: #FEFBE6;
+  border: 2.5px solid #1E3124;
+  box-shadow: 5px 5px 0px #E5D488;
+}
+
+.eco-card-sage {
+  background-color: #E6F3E0;
+  border: 2.5px solid #1E3124;
+  box-shadow: 5px 5px 0px #B1CFA6;
+}
+
+.pixel-window {
+  border: 4px solid #1E3124;
+  box-shadow: 7px 7px 0px #B6D3AB;
+}
+
+.pixel-panel {
+  border: 3px solid #1E3124;
+  box-shadow: 4px 4px 0px rgba(30, 49, 36, 0.3);
+}
+
+.pixel-btn {
+  font-family: var(--font-pixel);
+  border: 2.5px solid #1E3124;
+  box-shadow: 3px 3px 0px #1E3124;
+  transition: transform 100ms steps(2, end), box-shadow 100ms steps(2, end), background-color 120ms ease;
+}
+
+.pixel-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #1E3124;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1E3124;
+}
+
+/* Stepped retro pixel sprite compositor-only animations */
+@keyframes sprite-idle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes sprite-walk {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  25% {
+    transform: translateY(-5px);
+  }
+  50% {
+    transform: translateY(0px);
+  }
+  75% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes sprite-happy {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  40% {
+    transform: translateY(-14px);
+  }
+  70% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes sprite-worried {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes companion-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pixel-bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes float-up-fade {
+  0% {
+    transform: translate(-50%, 6px);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(-50%, -4px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -22px);
+    opacity: 0;
+  }
+}
+
+.animate-sprite-idle {
+  animation: sprite-idle 1.2s steps(2, end) infinite;
+}
+
+.animate-sprite-walk {
+  animation: sprite-walk 0.34s steps(4, end) infinite;
+}
+
+.animate-sprite-happy {
+  animation: sprite-happy 0.55s steps(4, end) 2;
+}
+
+.animate-sprite-worried {
+  animation: sprite-worried 0.24s steps(2, end) 4;
+}
+
+.animate-companion-float {
+  animation: companion-float 1.4s steps(3, end) infinite;
+}
+
+.animate-pixel-bounce {
+  animation: pixel-bounce 0.9s steps(2, end) infinite;
+}
+
+.animate-float-up {
+  animation: float-up-fade 1.5s steps(8, end) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sprite-idle,
+  .animate-sprite-walk,
+  .animate-sprite-happy,
+  .animate-sprite-worried,
+  .animate-companion-float,
+  .animate-pixel-bounce,
+  .animate-float-up {
+    animation: none !important;
+  }
+}
